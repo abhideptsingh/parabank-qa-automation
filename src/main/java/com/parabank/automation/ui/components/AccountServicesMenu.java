@@ -2,6 +2,7 @@ package com.parabank.automation.ui.components;
 
 import com.parabank.automation.ui.pages.AccountsOverviewPage;
 import com.parabank.automation.ui.pages.BasePage;
+import com.parabank.automation.ui.pages.BillPayPage;
 import com.parabank.automation.ui.pages.LoginPage;
 import com.parabank.automation.ui.pages.OpenNewAccountPage;
 import com.parabank.automation.ui.pages.TransferFundsPage;
@@ -14,6 +15,7 @@ public class AccountServicesMenu extends BasePage {
     private static final By OPEN_NEW_ACCOUNT_LINK = By.linkText("Open New Account");
     private static final By ACCOUNTS_OVERVIEW_LINK = By.linkText("Accounts Overview");
     private static final By TRANSFER_FUNDS_LINK = By.linkText("Transfer Funds");
+    private static final By BILL_PAY_LINK = By.linkText("Bill Pay");
     private static final By LOG_OUT_LINK = By.linkText("Log Out");
 
     public boolean isDisplayed() {
@@ -37,6 +39,11 @@ public class AccountServicesMenu extends BasePage {
     public TransferFundsPage openTransferFunds() {
         click(TRANSFER_FUNDS_LINK);
         return new TransferFundsPage();
+    }
+
+    public BillPayPage openBillPay() {
+        click(BILL_PAY_LINK);
+        return new BillPayPage();
     }
 
     public LoginPage logOut() {
