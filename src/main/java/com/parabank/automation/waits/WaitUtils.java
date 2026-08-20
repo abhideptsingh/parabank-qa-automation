@@ -8,6 +8,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.List;
 
 public class WaitUtils {
 
@@ -32,5 +33,16 @@ public class WaitUtils {
 
     public void numberOfElementsMoreThan(By locator, int count) {
         wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(locator, count));
+    }
+
+    public String nonEmptyText(By locator) {
+        return wait.until(driver -> {
+            List<WebElement> elements = driver.findElements(locator);
+            if (elements.isEmpty()) {
+                return null;
+            }
+            String text = elements.get(0).getText();
+            return (text == null || text.isBlank()) ? null : text.trim();
+        });
     }
 }
