@@ -4,6 +4,7 @@ import com.parabank.automation.ui.pages.AccountsOverviewPage;
 import com.parabank.automation.ui.pages.BasePage;
 import com.parabank.automation.ui.pages.LoginPage;
 import com.parabank.automation.ui.pages.OpenNewAccountPage;
+import com.parabank.automation.ui.pages.TransferFundsPage;
 import org.openqa.selenium.By;
 
 public class AccountServicesMenu extends BasePage {
@@ -12,6 +13,7 @@ public class AccountServicesMenu extends BasePage {
     private static final By ACCOUNT_SERVICES_HEADING = By.xpath("//div[@id='leftPanel']//h2[normalize-space()='Account Services']");
     private static final By OPEN_NEW_ACCOUNT_LINK = By.linkText("Open New Account");
     private static final By ACCOUNTS_OVERVIEW_LINK = By.linkText("Accounts Overview");
+    private static final By TRANSFER_FUNDS_LINK = By.linkText("Transfer Funds");
     private static final By LOG_OUT_LINK = By.linkText("Log Out");
 
     public boolean isDisplayed() {
@@ -30,6 +32,11 @@ public class AccountServicesMenu extends BasePage {
     public OpenNewAccountPage openNewAccount() {
         click(OPEN_NEW_ACCOUNT_LINK);
         return new OpenNewAccountPage();
+    }
+
+    public TransferFundsPage openTransferFunds() {
+        click(TRANSFER_FUNDS_LINK);
+        return new TransferFundsPage();
     }
 
     public LoginPage logOut() {
