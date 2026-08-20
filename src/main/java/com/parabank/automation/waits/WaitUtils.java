@@ -29,4 +29,8 @@ public class WaitUtils {
     public boolean urlContains(String fraction) {
         return wait.until(ExpectedConditions.urlContains(fraction));
     }
+
+    public void numberOfElementsMoreThan(By locator, int count) {
+        wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(locator, count));
+    }
 }

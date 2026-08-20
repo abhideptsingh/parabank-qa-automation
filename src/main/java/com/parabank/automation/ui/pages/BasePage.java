@@ -5,6 +5,7 @@ import com.parabank.automation.waits.WaitUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
 
 public abstract class BasePage {
 
@@ -32,5 +33,13 @@ public abstract class BasePage {
 
     protected boolean isVisible(By locator) {
         return wait.visible(locator).isDisplayed();
+    }
+
+    protected void selectByVisibleText(By locator, String text) {
+        new Select(wait.visible(locator)).selectByVisibleText(text);
+    }
+
+    protected void selectByIndex(By locator, int index) {
+        new Select(wait.visible(locator)).selectByIndex(index);
     }
 }
