@@ -45,4 +45,14 @@ public class WaitUtils {
             return (text == null || text.isBlank()) ? null : text.trim();
         });
     }
+
+    public void visibleEither(By first, By second) {
+        wait.until(driver -> {
+            List<WebElement> firstElements = driver.findElements(first);
+            List<WebElement> secondElements = driver.findElements(second);
+            boolean firstVisible = !firstElements.isEmpty() && firstElements.get(0).isDisplayed();
+            boolean secondVisible = !secondElements.isEmpty() && secondElements.get(0).isDisplayed();
+            return firstVisible || secondVisible;
+        });
+    }
 }

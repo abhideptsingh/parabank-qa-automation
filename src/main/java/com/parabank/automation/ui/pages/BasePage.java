@@ -42,4 +42,16 @@ public abstract class BasePage {
     protected void selectByIndex(By locator, int index) {
         new Select(wait.visible(locator)).selectByIndex(index);
     }
+
+    protected String attributeOf(By locator, String attributeName) {
+        return wait.visible(locator).getAttribute(attributeName);
+    }
+
+    protected boolean isCurrentlyDisplayed(By locator) {
+        return driver.findElements(locator).stream().anyMatch(WebElement::isDisplayed);
+    }
+
+    protected int visibleCount(By locator) {
+        return driver.findElements(locator).size();
+    }
 }
